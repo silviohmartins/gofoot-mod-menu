@@ -695,6 +695,9 @@ internal static class ModActions
                 return false;
             }
 
+            PlayerShirtNumberService.ReleaseOnDeparture(save, movedPlayer, fromTeam);
+            PlayerShirtNumberService.AssignOnArrival(humanTeam, movedPlayer);
+
             movedPlayer["team_id"] = humanTeamId;
             SaveManager.Instance?.InvalidateTeamIndex();
             TeamService.InvalidateIndex(save);

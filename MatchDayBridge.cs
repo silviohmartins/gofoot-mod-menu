@@ -15,7 +15,6 @@ internal static class MatchDayBridge
 {
     private static readonly FieldInfo? MomentumChartField = AccessTools.Field(typeof(MatchDay), "_momentumChart");
     private static readonly FieldInfo? HighlightedMatchField = AccessTools.Field(typeof(MatchDay), "_highlightedLiveMatch");
-    private static readonly MethodInfo? IsMomentumChartEventMethod = AccessTools.Method(typeof(MatchDay), "IsMomentumChartEvent");
 
     private static WeakReference<MatchDay>? _cachedScreen;
     private static bool _warnedMissingFields;
@@ -30,7 +29,7 @@ internal static class MatchDayBridge
             {
                 return;
             }
-            chart.AddEvent(ChartMinute(match, goal.Minute), goal.IsHome, goal.Type, goal.PlayerName, goal.Half);
+            chart.AddEvent(ChartMinute(match, goal.Minute), goal);
         }
         catch (Exception ex)
         {
@@ -51,9 +50,9 @@ internal static class MatchDayBridge
             chart.ClearEvents();
             foreach (MatchEngine.MatchEvent ev in match.Events)
             {
-                if (ev != null && IsChartEvent(ev.Type))
+                if (ev != null)
                 {
-                    chart.AddEvent(ChartMinute(match, ev.Minute), ev.IsHome, ev.Type, ev.PlayerName, ev.Half);
+                    chart.AddEvent(ChartMinute(match, ev.Minute), ev);
                 }
             }
         }
@@ -84,26 +83,6 @@ internal static class MatchDayBridge
     {
         // Mesma conversão usada pelo MatchDay.
         return Math.Clamp(eventMinute - 1, 0, Math.Max(0, match.TotalMinutes - 1));
-    }
-
-    private static bool IsChartEvent(string? type)
-    {
-        if (type == null)
-        {
-            return false;
-        }
-        if (IsMomentumChartEventMethod != null)
-        {
-            try
-            {
-                return (bool)IsMomentumChartEventMethod.Invoke(null, new object[] { type })!;
-            }
-            catch
-            {
-                // Assinatura mudou: deixa o próprio MomentumChart.AddEvent filtrar.
-            }
-        }
-        return true;
     }
 
     private static MomentumChart? GetChartFor(MatchEngine.LiveMatch match)
