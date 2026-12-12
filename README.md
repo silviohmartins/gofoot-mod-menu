@@ -5,9 +5,9 @@ Painel interativo in-game (trainer) em modo **single-player** para o **GoFoot**,
 | Informação | Valor |
 |---|---|
 | ID do mod | `com.gofoot.mod-menu` |
-| Versão | `1.1.0` |
+| Versão | `1.1.1` |
 | GoFoot Mod Loader | `>= 1.0.0` ([GoFoot Forge](https://gofoot-forge.smmm.com.br/pt/projects/gofoot-mod-loader) · [código-fonte](https://github.com/silviohmartins/gofoot-mod-loader)) |
-| GoFoot suportado | Mínimo `0.3.0` · Testado na `0.6.1` |
+| GoFoot suportado | Mínimo `0.3.0` · Testado na `0.6.2` |
 | Atalho no jogo | `F8` ou `Insert` (abrir/fechar) · `Esc` (fechar) |
 | Modo online | Não (`allowOnline: false` — suspenso automaticamente em sessões online) |
 

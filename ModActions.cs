@@ -698,6 +698,10 @@ internal static class ModActions
             PlayerShirtNumberService.ReleaseOnDeparture(save, movedPlayer, fromTeam);
             PlayerShirtNumberService.AssignOnArrival(humanTeam, movedPlayer);
             PlayerIdolFanService.OnTransfer(save, movedPlayer, fromTeam, humanTeam);
+            while (SentOfferService.Find(save, humanTeamId, playerKey) is GDict openOffer)
+            {
+                openOffer["status"] = SentOfferService.Closed;
+            }
 
             movedPlayer["team_id"] = humanTeamId;
             SaveManager.Instance?.InvalidateTeamIndex();
