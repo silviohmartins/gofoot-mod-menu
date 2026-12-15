@@ -779,7 +779,7 @@ internal sealed class ModMenuController
             AddToggleRow(
                 card,
                 "Jogadores Nunca Recusam o Clube",
-                "Remove recusas por reputação, nível do clube ou ambição esportiva.",
+                "Remove recusas por reputação, nível do clube, ambição esportiva ou jogador inegociável.",
                 () => ModConfig.Current.PlayersNeverRefuse,
                 v => ModConfig.Current.PlayersNeverRefuse = v);
 

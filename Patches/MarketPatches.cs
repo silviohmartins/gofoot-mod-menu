@@ -51,6 +51,25 @@ internal static class TransferDestinationRefusalPatch
     }
 }
 
+[HarmonyPatch(typeof(TransferNegotiationService), "IsUntouchable")]
+internal static class TransferUntouchablePatch
+{
+    private static bool Prefix(GDict buyer, ref bool __result)
+    {
+        if (!ModConfig.Current.PlayersNeverRefuse || !ModContext.CanUseMod())
+        {
+            return true;
+        }
+        if (!ModContext.IsHumanTeamDict(buyer))
+        {
+            return true;
+        }
+
+        __result = false;
+        return false;
+    }
+}
+
 [HarmonyPatch(typeof(TransferNegotiationService), nameof(TransferNegotiationService.CalculateAskingPrice))]
 internal static class TransferAskingPricePatch
 {

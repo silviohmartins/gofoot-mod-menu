@@ -5,9 +5,9 @@ Painel interativo in-game (trainer) em modo **single-player** para o **GoFoot**,
 | Informação | Valor |
 |---|---|
 | ID do mod | `com.gofoot.mod-menu` |
-| Versão | `1.1.1` |
+| Versão | `1.1.2` |
 | GoFoot Mod Loader | `>= 1.0.0` ([GoFoot Forge](https://gofoot-forge.smmm.com.br/pt/projects/gofoot-mod-loader) · [código-fonte](https://github.com/silviohmartins/gofoot-mod-loader)) |
-| GoFoot suportado | Mínimo `0.3.0` · Testado na `0.6.2` |
+| GoFoot suportado | Mínimo `0.3.0` · Testado na `0.6.4` |
 | Atalho no jogo | `F8` ou `Insert` (abrir/fechar) · `Esc` (fechar) |
 | Modo online | Não (`allowOnline: false` — suspenso automaticamente em sessões online) |
 
@@ -83,7 +83,7 @@ Após a primeira execução com o mod ativo, a estrutura dentro da pasta do jogo
 ### 3. Mercado
 - **Regras de transferência e contratos (Harmony):**
   - **Janela de Transferências Sempre Aberta:** libera compras e vendas em qualquer data do calendário.
-  - **Jogadores Nunca Recusam o Clube:** remove recusas por reputação, nível do clube ou ambição esportiva.
+  - **Jogadores Nunca Recusam o Clube:** remove recusas por reputação, nível do clube, ambição esportiva ou jogadores inegociáveis.
   - **Preço Pedido Reduzido em 90%:** reduz a pedida dos clubes vendedores para 10% (mínimo `1.000`).
   - **Jogadores Sempre Aceitam Proposta Salarial:** qualquer oferta salarial positiva é aceita na contratação ou renovação.
   - **Empréstimos Ilimitados (Entrada e Saída):** ignora o teto de empréstimos ativos da dificuldade.
